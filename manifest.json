@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "DeepSeek Session Exporter",
+  "version": "0.1.0",
+  "description": "Export DeepSeek chat sessions as raw transcripts and structured Markdown notes.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["activeTab", "tabs", "downloads", "storage", "clipboardWrite"],
+  "host_permissions": ["https://chat.deepseek.com/*"],
+  "action": {
+    "default_title": "DeepSeek Session Exporter",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chat.deepseek.com/*"],
+      "js": ["prompt-presets.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

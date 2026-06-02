@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeepSeek Session Exporter</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div class="hero__top">
+          <div class="eyebrow"><span class="brand-mark" aria-hidden="true"></span>DeepSeek Session Exporter</div>
+          <a class="help-link" href="help.html" target="_blank" rel="noreferrer">功能介绍</a>
+        </div>
+      </header>
+
+      <section class="preset">
+        <label class="field" for="promptPreset">
+          <span class="field__label">AI 重述提示词模板</span>
+          <select id="promptPreset" class="preset__select"></select>
+        </label>
+        <div id="presetDescription" class="preset__description"></div>
+      </section>
+
+      <section class="preset">
+        <label class="field" for="exportDestination">
+          <span class="field__label">导出目标</span>
+          <select id="exportDestination" class="preset__select"></select>
+        </label>
+        <div id="exportDestinationDescription" class="preset__description"></div>
+      </section>
+
+      <div class="actions">
+        <button id="exportRaw" class="button button--secondary" type="button">导出原文</button>
+        <button id="exportLastReply" class="button button--ghost" type="button">导出最后一条回复</button>
+        <button id="fillPrompt" class="button button--ghost" type="button">填充AI提示词(含原文)</button>
+        <button id="fillContextPrompt" class="button button--secondary" type="button">填充AI提示词(不含原文)</button>
+        <button id="autoExport" class="button button--primary" type="button">原文粘贴AI重述并导出两份MD</button>
+        <button id="contextExport" class="button button--accent" type="button">AI重述并导出MD</button>
+      </div>
+
+      <div id="status" class="status" aria-live="polite"></div>
+    </div>
+
+    <script src="prompt-presets.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
